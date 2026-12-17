@@ -49,6 +49,9 @@ for lang in SUPPORTED_LANGS:
 def handler(job):
     try:
         inp = job.get("input") or {}
+        if inp.get("warmup"):
+            return {"status": "warm"}
+
         text = str(inp.get("text") or "").strip()
         if not text:
             return {"error": "Missing non-empty 'text' in input"}
